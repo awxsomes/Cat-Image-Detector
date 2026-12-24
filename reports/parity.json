@@ -1,0 +1,125 @@
+{
+ "browser": "159.0.8154.113",
+ "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "image CPU": {
+  "frames": 106,
+  "facePresenceDiffers": 0,
+  "handPresenceDiffers": 0,
+  "handednessDiffers": 0,
+  "topClassAgrees": 77,
+  "topClassTotal": 77,
+  "shownAgrees": 0,
+  "face": {
+   "median": 0.000159,
+   "p95": 0.000489,
+   "max": 0.00477
+  },
+  "hand": {
+   "median": 0.0000976,
+   "p95": 0.000336,
+   "max": 0.000983
+  },
+  "prob": {
+   "median": 0.00000944,
+   "p95": 0.000204,
+   "max": 0.00045
+  },
+  "ms": {
+   "median": 231,
+   "p95": 431,
+   "max": 523
+  },
+  "loadMs": 959
+ },
+ "video CPU": {
+  "frames": 380,
+  "facePresenceDiffers": 0,
+  "handPresenceDiffers": 0,
+  "handednessDiffers": 0,
+  "topClassAgrees": 377,
+  "topClassTotal": 380,
+  "shownAgrees": 378,
+  "face": {
+   "median": 0.00603,
+   "p95": 0.0622,
+   "max": 0.156
+  },
+  "hand": {
+   "median": 0.00242,
+   "p95": 0.0103,
+   "max": 0.0183
+  },
+  "prob": {
+   "median": 0.00114,
+   "p95": 0.0361,
+   "max": 0.143
+  },
+  "ms": {
+   "median": 186,
+   "p95": 333,
+   "max": 528
+  },
+  "loadMs": 1131
+ },
+ "image GPU": {
+  "frames": 106,
+  "facePresenceDiffers": 7,
+  "handPresenceDiffers": 5,
+  "handednessDiffers": 2,
+  "topClassAgrees": 70,
+  "topClassTotal": 74,
+  "shownAgrees": 0,
+  "face": {
+   "median": 0.118,
+   "p95": 0.394,
+   "max": 0.999
+  },
+  "hand": {
+   "median": 0.0656,
+   "p95": 0.776,
+   "max": 2.39
+  },
+  "prob": {
+   "median": 0.00594,
+   "p95": 0.442,
+   "max": 0.904
+  },
+  "ms": {
+   "median": 56.2,
+   "p95": 70.8,
+   "max": 74.4
+  },
+  "loadMs": 688
+ },
+ "video GPU": {
+  "frames": 380,
+  "facePresenceDiffers": 0,
+  "handPresenceDiffers": 0,
+  "handednessDiffers": 0,
+  "topClassAgrees": 377,
+  "topClassTotal": 380,
+  "shownAgrees": 374,
+  "face": {
+   "median": 0.02,
+   "p95": 0.0893,
+   "max": 0.372
+  },
+  "hand": {
+   "median": 0.0219,
+   "p95": 0.0515,
+   "max": 0.0791
+  },
+  "prob": {
+   "median": 0.00491,
+   "p95": 0.0593,
+   "max": 0.214
+  },
+  "ms": {
+   "median": 38.5,
+   "p95": 54.6,
+   "max": 74.2
+  },
+  "loadMs": 563
+ },
+ "requestsToOtherHosts": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "catmeme-mirror-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/web.test.mjs",
+    "parity": "python tests/parity_reference.py && node tests/parity.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
