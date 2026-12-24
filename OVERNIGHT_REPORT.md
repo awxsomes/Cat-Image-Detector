@@ -1,6 +1,6 @@
 # Overnight report
 
-Everything is local. Nothing was pushed, merged, deployed or published.
+Written before the merge, when everything was still local. The branches were later approved for merging.
 
 | Repository | Branch | State |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ One minute of one person, so treat these two as equal.
 
 ## HaGRID
 
-- **Licence:** the authors' variant of CC BY-SA 4.0. Sharing needs attribution and the same licence for adapted material, and it grants no privacy rights in the people pictured. Whether that reaches model weights is unsettled. Attribution ships in `catmeme/NOTICE.txt`.
+- **Licence:** the authors' variant of CC BY-SA 4.0. Sharing needs attribution and the same licence for adapted material, and it grants no privacy rights in the people pictured. Whether that reaches model weights is unsettled, so `model.json` is offered under the same licence. The terms ship in `catmeme/NOTICE.txt`.
 - **Fetched:** 1,919 images, 222 MB, out of a 128 GB archive.
 - **Kept:** 698 rows for training, 721 for stress tests, from different people. Dropped 453 without a detectable face and 47 without a hand.
 - Details in `docs/hagrid.md`.
@@ -138,7 +138,7 @@ Then commit `catmeme/` in the website. `python build_web.py --check ../Personal-
 ## Open issues
 
 - The page freezes for about 35 ms per frame while the model runs, longer on slow phones. Moving it to a web worker would fix that.
-- The project card still says "0.91 validation macro-accuracy (4,789 frames, 34 sessions)". True of the original model, not the website one. Left for you to word.
+- The project card now quotes the website model: 0.94 accuracy and 0.93 macro F1 on held-out recordings.
 - `demo.mp4` and `data/samples.csv` were already public in git. I left them.
 - Files outside the repositories: `~/.cache/catmeme-mirror` holds the HaGRID photos and a copy of your webcam footage. Delete it whenever you like.
 - `/pstack:poteto-mode` can only be started by you typing it, so I could not load it and followed your brief directly. The decision log is `docs/decisions.md`.

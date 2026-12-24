@@ -127,6 +127,16 @@ python build_web.py --check   ../Personal-Website/catmeme
 
 Never edit the installed copy: change it here and install again.
 
+### Licence of `web/model.json`
+
+The website model was trained partly on features computed from a subset of
+[HaGRIDv2](https://github.com/hukenovs/hagrid) (Nuzhdin et al.,
+arXiv:2412.01508). To the extent it is adapted from HaGRID, `web/model.json` is
+offered under the same licence, the HaGRID authors'
+[variant of CC BY-SA 4.0](https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf),
+as is and without warranties. This covers only that file, not the rest of this
+repository. `expression_model.pt` uses no HaGRID data.
+
 ## Test
 
 ```bash

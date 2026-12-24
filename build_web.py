@@ -51,8 +51,14 @@ HAGRID_NOTICE = """\
 model.json
     Trained partly on hand and face features computed from a subset of HaGRIDv2
     by Nuzhdin, Nagaev, Sautin, Kapitanov and Kvanchiani (arXiv:2412.01508),
-    https://github.com/hukenovs/hagrid, licensed under a variant of
-    CC BY-SA 4.0. No HaGRID images are included.
+    https://github.com/hukenovs/hagrid
+    Changes: a subset of the images was reduced to MediaPipe features and used,
+    with other data, to train a classifier. No HaGRID images are included.
+    To the extent model.json is adapted from HaGRID, it is offered under the same
+    licence, the HaGRID authors' variant of CC BY-SA 4.0:
+    https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf
+    Provided as is, without warranties. The HaGRID authors do not endorse this work.
+    These terms cover model.json only, not the other files here or the website.
 """
 
 

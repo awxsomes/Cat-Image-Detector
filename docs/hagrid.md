@@ -24,6 +24,6 @@ Each person appears once per split and never in both splits. Half of the images 
 - Adapted material must be shared under the same or a compatible licence.
 - It explicitly grants no privacy or publicity rights in the people pictured.
 
-Whether model weights count as "adapted material" is unsettled. We ship no images or features, and `NOTICE.txt` in the web bundle carries the attribution. If you would rather avoid the question, export a model without `--hagrid`.
+Whether model weights count as "adapted material" is unsettled, so we act as if they do: `web/model.json` is offered under HaGRID's own licence, and `NOTICE.txt` in the web bundle carries the attribution, licence link, changes and disclaimer. We ship no images or features. If you would rather avoid the question, export a model without `--hagrid`.
 
 **Limits.** HaGRID has no expression labels, so an `other` person may be smiling. It says nothing about how well `shocked`, `tongue` or `scuba` work on strangers.
