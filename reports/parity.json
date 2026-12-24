@@ -25,11 +25,11 @@
    "max": 0.00045
   },
   "ms": {
-   "median": 231,
-   "p95": 431,
-   "max": 523
+   "median": 138,
+   "p95": 189,
+   "max": 219
   },
-  "loadMs": 959
+  "loadMs": 655
  },
  "video CPU": {
   "frames": 380,
@@ -55,11 +55,11 @@
    "max": 0.143
   },
   "ms": {
-   "median": 186,
-   "p95": 333,
-   "max": 528
+   "median": 97.4,
+   "p95": 158,
+   "max": 205
   },
-  "loadMs": 1131
+  "loadMs": 666
  },
  "image GPU": {
   "frames": 106,
@@ -85,11 +85,11 @@
    "max": 0.904
   },
   "ms": {
-   "median": 56.2,
-   "p95": 70.8,
-   "max": 74.4
+   "median": 56,
+   "p95": 76.1,
+   "max": 87.9
   },
-  "loadMs": 688
+  "loadMs": 702
  },
  "video GPU": {
   "frames": 380,
@@ -115,11 +115,11 @@
    "max": 0.214
   },
   "ms": {
-   "median": 38.5,
-   "p95": 54.6,
-   "max": 74.2
+   "median": 38.7,
+   "p95": 53.8,
+   "max": 70.2
   },
-  "loadMs": 563
+  "loadMs": 616
  },
  "requestsToOtherHosts": []
 }

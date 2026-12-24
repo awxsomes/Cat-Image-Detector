@@ -11,6 +11,6 @@ Newest last. Numbers come from `reports/`, except in 7, which is from a run befo
 7. **Rejected a floor on feature spread.** Five blendshapes barely move (std near 1e-6), so normalising amplifies noise. A 0.01 floor changed nothing measurable (-0.004 ± 0.006), so it was removed.
 8. **Hand-written inference, no ONNX or TensorFlow.js.** Every model folds into a few dense layers, which is about 20 lines of JavaScript.
 9. **MediaPipe 0.10.35 in the browser, though Python uses 1.0.1.** From 1.0 the web library posts usage metrics to Google from each visitor. 0.10.35 does not, and parity tests show it matches Python.
-10. **GPU by default, CPU as fallback.** 34 ms a frame against 86 ms. On webcam video both pick Python's class on 377 of 380 frames. On single cold photos the GPU is less exact (70 of 74), which settles once tracking starts.
+10. **GPU by default, CPU as fallback.** 39 ms a frame against 97 ms. On webcam video both pick Python's class on 377 of 380 frames. On single cold photos the GPU is less exact (70 of 74), which settles once tracking starts.
 11. **Self-hosted the 23 MB bundle on the website.** No third-party request, pinned versions, loaded only after the visitor clicks.
 12. **One implementation.** The website holds a generated copy with checksums. `build_web.py --check` fails if someone edits it.
