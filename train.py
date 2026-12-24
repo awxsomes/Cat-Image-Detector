@@ -23,11 +23,11 @@ import config
 from common import feature_dim
 
 
-def load_data(path):
+def load_data(path, exclude=config.EXCLUDED_SESSIONS):
     labels, sessions, feats = [], [], []
     with open(path, newline="") as f:
         for row in csv.reader(f):
-            if not row or row[0] == "label":
+            if not row or row[0] == "label" or int(row[1]) in exclude:
                 continue
             labels.append(row[0])
             sessions.append(int(row[1]))
@@ -80,10 +80,14 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--noise", type=float, default=0.01,
                     help="gaussian jitter added to features during training")
+    ap.add_argument("--out", default=config.MODEL_PATH,
+                    help="where to save the checkpoint")
+    ap.add_argument("--as-recorded", action="store_true",
+                    help="keep config.EXCLUDED_SESSIONS (reproduces the original model)")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
-    X, y_str, groups = load_data(config.DATA_CSV)
+    X, y_str, groups = load_data(config.DATA_CSV, () if args.as_recorded else config.EXCLUDED_SESSIONS)
 
     # The feature width tells us whether hands were recorded; the checkpoint
     # carries that forward so run.py can never load a mismatched extractor.
@@ -181,8 +185,8 @@ def main():
         "std": std,
         "n_in": X.shape[1],
         "use_hands": use_hands,
-    }, config.MODEL_PATH)
-    print(f"\nsaved -> {config.MODEL_PATH}")
+    }, args.out)
+    print(f"\nsaved -> {args.out}")
 
 
 if __name__ == "__main__":

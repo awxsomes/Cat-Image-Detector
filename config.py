@@ -18,6 +18,13 @@ OTHER_CLASS = "other"
 LANDMARKER_TASK = "face_landmarker.task"        # downloaded once, see README
 HAND_LANDMARKER_TASK = "hand_landmarker.task"   # only needed if USE_HANDS
 DATA_CSV = "data/samples.csv"
+
+# Recordings that training and evaluation skip. The CSV itself is never edited.
+# 33: labelled "shocked", but the mouth is shut for all 117 frames (jawOpen
+#     never leaves zero; every other shocked recording sits around 0.6). It looks
+#     like a stray burst of a neutral face, and training on it makes neutral
+#     faces read as shocked.
+EXCLUDED_SESSIONS = {33}
 MODEL_PATH = "expression_model.pt"
 IMAGE_DIR = "images"
 
