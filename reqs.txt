@@ -3,3 +3,6 @@ opencv-python
 torch
 numpy
 pillow
+requests
+scikit-learn
+pytest
