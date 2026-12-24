@@ -1,15 +1,15 @@
+import argparse
 import os
 import time
-from collections import deque
 
 import cv2
 import numpy as np
-import torch
 from PIL import Image, ImageSequence
 
 import config
-from common import FeatureExtractor
-from train import MLP
+from classifier import load_model
+from common import FeatureExtractor, feature_dim
+from decider import Decider
 
 EXTS = ("gif", "webp", "png", "jpg", "jpeg", "bmp")
 
@@ -83,27 +83,25 @@ def fit(img, max_side):
 
 
 def main():
-    ckpt = torch.load(config.MODEL_PATH, map_location="cpu", weights_only=False)
-    classes = ckpt["classes"]
-    mean = torch.from_numpy(np.asarray(ckpt["mean"], np.float32))
-    std = torch.from_numpy(np.asarray(ckpt["std"], np.float32))
-    model = MLP(ckpt["n_in"], len(classes))
-    model.load_state_dict(ckpt["state_dict"])
-    model.eval()
-    use_hands = ckpt.get("use_hands", False)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default=config.MODEL_PATH,
+                    help="a train.py checkpoint (.pt) or an exported model (.json)")
+    args = ap.parse_args()
+    model = load_model(args.model)
+    classes = model.classes
+    # follow the model, not config, so features always match it
+    use_hands = len(model.mean) == feature_dim(True)
 
     images = load_images()
     cap = cv2.VideoCapture(config.CAMERA_INDEX)
     if not cap.isOpened():
         raise RuntimeError(f"Could not open camera {config.CAMERA_INDEX}")
-    # follow the checkpoint, not config, so features always match the model
     extractor = FeatureExtractor(use_hands=use_hands)
-    if extractor.dim != ckpt["n_in"]:
+    if extractor.dim != len(model.mean):
         raise SystemExit("feature/model size mismatch -- retrain with train.py")
 
-    probs_hist = deque(maxlen=config.SMOOTH_WINDOW)
-    displayed = "default"
-    candidate, candidate_streak = "default", 0
+    decider = Decider(classes)
+    displayed = decider.shown
     t0 = time.time()
     shown_since = t0
 
@@ -124,31 +122,13 @@ def main():
         # 1. no face in frame
         # 2. the model's best guess is the trained "other" class
         # 3. the smoothed confidence is below threshold
-        if feats is None:
-            probs_hist.clear()
-            raw_label, conf = "default", 0.0
-        else:
-            x = (torch.from_numpy(feats) - mean) / std
-            with torch.no_grad():
-                p = torch.softmax(model(x.unsqueeze(0)), dim=1)[0].numpy()
-            probs_hist.append(p)
-            smoothed = np.mean(probs_hist, axis=0)
-            top = int(smoothed.argmax())
-            conf = float(smoothed[top])
-            name = classes[top]
-            if conf < config.CONF_THRESHOLD or name == config.OTHER_CLASS:
-                raw_label = "default"
-            else:
-                raw_label = name
-
-        if raw_label == candidate:
-            candidate_streak += 1
-        else:
-            candidate, candidate_streak = raw_label, 1
+        decider.update(None if feats is None else model.predict_proba(feats)[0])
+        sm = decider.smoothed
+        conf = 0.0 if sm is None else float(sm.max())
         now = time.time()
-        if candidate_streak >= config.HOLD_FRAMES and candidate != displayed:
-            displayed = candidate
-            shown_since = now 
+        if decider.shown != displayed:
+            displayed = decider.shown
+            shown_since = now
 
         asset = images.get(displayed, images["default"])
         cv2.imshow("expression", asset.frame_at((now - shown_since) * 1000.0))
@@ -159,8 +139,7 @@ def main():
             cv2.putText(frame, "hand" if hand_present else "no hand",
                         (frame.shape[1] - 130, 34), cv2.FONT_HERSHEY_SIMPLEX,
                         0.6, (0, 255, 0) if hand_present else (120, 120, 120), 2)
-        if feats is not None and probs_hist:
-            sm = np.mean(probs_hist, axis=0)
+        if sm is not None:
             for i, c in enumerate(classes):
                 y = 70 + 24 * i
                 cv2.rectangle(frame, (12, y - 12), (12 + int(160 * sm[i]), y + 2),

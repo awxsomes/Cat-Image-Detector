@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+
+# downloaded or derived from third-party photos: never commit
+data/hagrid/
+*.zip
+
+# local recordings
+recordings/
+
+# built browser bundle (python build_web.py)
+dist/
